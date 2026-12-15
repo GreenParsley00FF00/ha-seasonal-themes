@@ -1,7 +1,7 @@
 """Constanten voor Seizoensthemas."""
 
 DOMAIN = "seizoensthemas"
-VERSION = "0.5.0"  # gelijk houden met manifest.json; ververst ook de browsercache
+VERSION = "0.5.1"  # gelijk houden met manifest.json; ververst ook de browsercache
 
 URL_BASE = "/seizoensthemas_static"
 JS_URL = f"{URL_BASE}/seizoensthemas.js?v={VERSION}"
@@ -46,6 +46,7 @@ CONF_HOEVEELHEID = "hoeveelheid"
 CONF_KLEUREN = "kleuren"
 CONF_ACHTERGROND = "achtergrond"
 CONF_ONDERRAND = "onderrand"
+CONF_RUIMTE = "ruimte"
 HOEVEELHEDEN = ["rustig", "normaal", "druk"]
 
 # Datums zijn dag-maand, elk jaar opnieuw, begin en eind inbegrepen.
@@ -55,6 +56,7 @@ STANDAARD = {
         CONF_KLEUREN: True,
         CONF_ACHTERGROND: True,
         CONF_ONDERRAND: True,
+        CONF_RUIMTE: True,
     },
     "valentijn": {CONF_AUTOMATISCH: True, CONF_VAN: "14-02", CONF_TOT: "14-02"},
     "carnaval": {CONF_AUTOMATISCH: True, CONF_EERDER: 2, CONF_LATER: 0},

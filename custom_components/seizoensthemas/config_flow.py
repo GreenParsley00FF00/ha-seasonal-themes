@@ -42,6 +42,7 @@ from .const import (
     CONF_LATER,
     CONF_NAAM,
     CONF_ONDERRAND,
+    CONF_RUIMTE,
     CONF_TOT,
     CONF_VAN,
     DOMAIN,
@@ -165,7 +166,7 @@ class SeizoensthemasOpties(OptionsFlow):
                 )
             )
         }
-        for veld in (CONF_KLEUREN, CONF_ACHTERGROND, CONF_ONDERRAND):
+        for veld in (CONF_KLEUREN, CONF_ACHTERGROND, CONF_ONDERRAND, CONF_RUIMTE):
             schema[vol.Required(veld, default=nu[veld])] = BooleanSelector()
         return self.async_show_form(
             step_id=CONF_ALGEMEEN, data_schema=vol.Schema(schema)

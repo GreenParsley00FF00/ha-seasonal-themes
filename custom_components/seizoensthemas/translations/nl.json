@@ -34,7 +34,8 @@
           "hoeveelheid": "Hoeveelheid bewegende effecten",
           "kleuren": "Kleuren van het thema gebruiken",
           "achtergrond": "Achtergrond van het thema gebruiken",
-          "onderrand": "Ook versiering onderaan het scherm"
+          "onderrand": "Ook versiering onderaan het scherm",
+          "ruimte": "Dashboard iets omlaag schuiven, zodat de versiering niet over de badges hangt"
         }
       },
       "kerst": {

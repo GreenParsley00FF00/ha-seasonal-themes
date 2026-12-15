@@ -34,7 +34,8 @@
           "hoeveelheid": "Amount of moving effects",
           "kleuren": "Use the theme colors",
           "achtergrond": "Use the theme background",
-          "onderrand": "Also decorate the bottom of the screen"
+          "onderrand": "Also decorate the bottom of the screen",
+          "ruimte": "Move the dashboard down a little, so the decoration does not cover the badges"
         }
       },
       "kerst": {

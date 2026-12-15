@@ -296,6 +296,12 @@
     rand.maat = maat;
     rand.boven.style.left = rand.onder.style.left = `${x0}px`;
     rand.teken(breedte);
+    if (rand.ruimte) {
+      // Schuif de dashboards omlaag met de marge die Home Assistant hier zelf voor heeft.
+      const hoogte = Number(rand.boven.firstElementChild?.getAttribute("height")) || 0;
+      stijl.textContent += `html { --view-container-padding-top: ${Math.max(0, Math.min(64, hoogte - 12))}px !important; }`;
+      rand.ruimte = false;
+    }
   }
 
   function kerstRand(breedte) {
@@ -1319,7 +1325,7 @@
     document.body.append(laag);
     if (o.effect) stopEffect = thema.effect(o.donker, DRUKTE[o.hoeveelheid] || 1);
     if (o.rand) {
-      rand = { boven: document.createElement("div"), onder: document.createElement("div"), maat: "", teken: (breedte) => thema.rand(breedte, o) };
+      rand = { boven: document.createElement("div"), onder: document.createElement("div"), maat: "", ruimte: o.ruimte, teken: (breedte) => thema.rand(breedte, o) };
       rand.boven.className = "rand boven";
       rand.onder.className = "rand onder";
       laag.append(rand.boven);
@@ -1344,6 +1350,7 @@
       kleuren: a.kleuren !== false,
       achtergrond: a.achtergrond !== false,
       onderrand: a.onderrand !== false,
+      ruimte: a.ruimte !== false,
       jarigen: Array.isArray(a.jarigen) ? a.jarigen : [],
     };
     const sleutel = naam && naam + JSON.stringify(o);

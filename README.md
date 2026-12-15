@@ -34,7 +34,7 @@ Handmatig kan ook: kopieer `custom_components/seizoensthemas` naar `/config/cust
 ## Instellen
 Instellingen > Apparaten & diensten > Seizoensthemas > tandwiel.
 
-- **Algemeen**: hoeveelheid bewegende effecten, kleuren, achtergrond en versiering onderaan.
+- **Algemeen**: hoeveelheid bewegende effecten, kleuren, achtergrond, versiering onderaan, en of het dashboard iets omlaag schuift zodat de versiering niet over de badges hangt.
 - **Per thema**: automatisch aan of uit, en de periode als dag-maand. Bij overlap wint de kortste periode.
 - **Carnaval, Pasen en Koningsdag** worden elk jaar uitgerekend; je stelt in hoeveel dagen ze eerder beginnen of langer doorgaan.
 
