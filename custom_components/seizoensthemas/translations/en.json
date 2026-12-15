@@ -1,1 +1,69 @@
-{"config": {"step": {"user": {"title": "Seizoensthemas", "description": "Add seasonal decorations on top of all your dashboards? The dashboards themselves are not changed."}}}}
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Seizoensthemas",
+        "description": "Add seasonal decorations on top of all your dashboards? The dashboards themselves are not changed."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Seizoensthemas",
+        "menu_options": {
+          "algemeen": "General",
+          "kerst": "Christmas: period",
+          "oud_en_nieuw": "New Year: period"
+        }
+      },
+      "algemeen": {
+        "title": "General",
+        "data": {
+          "hoeveelheid": "Amount of snow and fireworks",
+          "kleuren": "Use the theme colors",
+          "achtergrond": "Use the theme background",
+          "onderrand": "Also decorate the bottom of the screen"
+        }
+      },
+      "kerst": {
+        "title": "Christmas",
+        "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "van": "From",
+          "tot": "Until"
+        },
+        "data_description": {
+          "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
+          "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
+        }
+      },
+      "oud_en_nieuw": {
+        "title": "New Year",
+        "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "van": "From",
+          "tot": "Until"
+        },
+        "data_description": {
+          "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
+          "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
+        }
+      }
+    },
+    "error": {
+      "ongeldige_datum": "Enter an existing date as day-month, for example 06-12"
+    }
+  },
+  "selector": {
+    "hoeveelheid": {
+      "options": {
+        "rustig": "Calm",
+        "normaal": "Normal",
+        "druk": "Busy"
+      }
+    }
+  }
+}

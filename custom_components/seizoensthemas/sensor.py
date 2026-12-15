@@ -9,6 +9,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
+from .const import CONF_ALGEMEEN
 from .model import SeizoenEntiteit
 
 
@@ -31,8 +32,9 @@ class ActiefThema(SeizoenEntiteit, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         return {
             "seizoensthemas": True,  # herkenningspunt, ook na hernoemen
-            "sneeuw": self.seizoen.sneeuw,
+            "effect": self.seizoen.effect,
             "rand": self.seizoen.rand,
+            **self.seizoen.opties[CONF_ALGEMEEN],
         }
 
     async def async_added_to_hass(self) -> None:

@@ -1,1 +1,69 @@
-{"config": {"step": {"user": {"title": "Seizoensthemas", "description": "Versiering over al je dashboards toevoegen? Je dashboards zelf worden niet aangepast."}}}}
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Seizoensthemas",
+        "description": "Versiering over al je dashboards toevoegen? Je dashboards zelf worden niet aangepast."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Seizoensthemas",
+        "menu_options": {
+          "algemeen": "Algemeen",
+          "kerst": "Kerst: periode",
+          "oud_en_nieuw": "Oud en nieuw: periode"
+        }
+      },
+      "algemeen": {
+        "title": "Algemeen",
+        "data": {
+          "hoeveelheid": "Hoeveelheid sneeuw en vuurwerk",
+          "kleuren": "Kleuren van het thema gebruiken",
+          "achtergrond": "Achtergrond van het thema gebruiken",
+          "onderrand": "Ook versiering onderaan het scherm"
+        }
+      },
+      "kerst": {
+        "title": "Kerst",
+        "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "van": "Van",
+          "tot": "Tot en met"
+        },
+        "data_description": {
+          "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
+          "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
+        }
+      },
+      "oud_en_nieuw": {
+        "title": "Oud en nieuw",
+        "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "van": "Van",
+          "tot": "Tot en met"
+        },
+        "data_description": {
+          "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
+          "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
+        }
+      }
+    },
+    "error": {
+      "ongeldige_datum": "Vul een bestaande datum in als dag-maand, bijvoorbeeld 06-12"
+    }
+  },
+  "selector": {
+    "hoeveelheid": {
+      "options": {
+        "rustig": "Rustig",
+        "normaal": "Normaal",
+        "druk": "Druk"
+      }
+    }
+  }
+}

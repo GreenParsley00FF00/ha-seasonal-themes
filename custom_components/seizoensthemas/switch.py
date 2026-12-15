@@ -13,13 +13,11 @@ from .model import SeizoenEntiteit
 
 async def async_setup_entry(hass, entry, async_add_entities) -> None:
     """Maak de schakelaars."""
+    # De sleutels komen uit 0.1.0: zo blijven de bestaande entiteiten behouden.
     async_add_entities(
         [
-            EffectSchakelaar(entry, "sneeuw", "sneeuw", "Sneeuw", "mdi:snowflake"),
-            # Sleutel "lampjes" komt uit 0.1.0: zo blijft de bestaande entiteit behouden.
-            EffectSchakelaar(
-                entry, "lampjes", "rand", "Sneeuwrand en hulst", "mdi:fruit-cherries"
-            ),
+            EffectSchakelaar(entry, "sneeuw", "effect", "Sneeuw en vuurwerk", "mdi:creation"),
+            EffectSchakelaar(entry, "lampjes", "rand", "Randversiering", "mdi:fruit-cherries"),
         ]
     )
 

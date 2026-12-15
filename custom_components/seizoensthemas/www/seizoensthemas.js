@@ -1,16 +1,18 @@
 // Seizoensthemas: tekent versiering over Home Assistant heen.
-// Per apparaat instellen: open HA een keer met ?kerst=uit, ?kerst=geensneeuw of ?kerst=aan
+// Per apparaat instellen: open HA een keer met ?seizoen=uit, ?seizoen=rustig (geen sneeuw of
+// vuurwerk) of ?seizoen=aan. De oude vorm ?kerst=... werkt ook nog.
 (() => {
   if (window.__seizoensthemas) return;
   window.__seizoensthemas = true;
 
   const OPSLAG = "seizoensthemas";
-  const param = new URLSearchParams(location.search).get("kerst");
-  if (["aan", "uit", "geensneeuw"].includes(param)) {
-    try { localStorage.setItem(OPSLAG, param); } catch (e) { /* geen opslag */ }
-  }
-  let apparaat = param;
-  try { apparaat = localStorage.getItem(OPSLAG) || param; } catch (e) { /* geen opslag */ }
+  const vraag = new URLSearchParams(location.search);
+  const vertaal = (v) => (v === "geensneeuw" ? "rustig" : v); // waarde uit 0.1 en 0.2
+  let apparaat = vertaal(vraag.get("seizoen") || vraag.get("kerst"));
+  try {
+    if (["aan", "uit", "rustig"].includes(apparaat)) localStorage.setItem(OPSLAG, apparaat);
+    apparaat = vertaal(localStorage.getItem(OPSLAG)) || apparaat;
+  } catch (e) { /* geen opslag */ }
 
   const THEMAS = {
     Kerst: {
@@ -24,6 +26,22 @@
       },
       donker: "linear-gradient(180deg, #050b16 0%, #0a1728 60%, #14202e 100%) fixed",
       licht: "linear-gradient(180deg, #e3eef9 0%, #f7fbff 100%) fixed",
+      effect: startSneeuw,
+      rand: kerstRand,
+    },
+    "Oud en nieuw": {
+      kleuren: {
+        "--primary-color": "#d9a520",
+        "--accent-color": "#9775fa",
+        "--app-header-background-color": "#1d1436",
+        "--app-header-text-color": "#ffe9a8",
+        "--sidebar-selected-icon-color": "#f5c542",
+        "--sidebar-selected-text-color": "#f5c542",
+      },
+      donker: "linear-gradient(180deg, #05040d 0%, #100b24 60%, #1d1436 100%) fixed",
+      licht: "linear-gradient(180deg, #f3effc 0%, #fffaf0 100%) fixed",
+      effect: startVuurwerk,
+      rand: nieuwjaarsRand,
     },
   };
 
@@ -31,7 +49,7 @@
   let sensorId;
   let huidig = "";
   let stijl, laag, rand;
-  let stopSneeuw;
+  let stopEffect;
 
   function leesSensor(hass) {
     let s = sensorId && hass.states[sensorId];
@@ -122,6 +140,11 @@
     const maat = `${x0}/${breedte}`;
     if (rand.maat === maat || breedte < 1) return;
     rand.maat = maat;
+    rand.boven.style.left = rand.onder.style.left = `${x0}px`;
+    rand.teken(breedte);
+  }
+
+  function kerstRand(breedte) {
     const rnd = reeks(12);
 
     // Boven: sneeuw die over de bovenbalk hangt, ijspegels eronder, hulst erop.
@@ -144,7 +167,6 @@
       takjes += hulst(x, 8, 0.8 + rnd() * 0.35, rnd() * 40 - 25);
     }
     const sneeuw = `M0 0L${onderkant.begin}${onderkant.d}V0Z`;
-    rand.boven.style.left = rand.onder.style.left = `${x0}px`;
     rand.boven.innerHTML =
       `<svg width="${breedte}" height="46"><defs>${VERLOOP("sz-b", 0, 15)}` +
       `<linearGradient id="sz-i" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="30"><stop stop-color="#d6efff" stop-opacity="0.95"/>` +
@@ -218,9 +240,9 @@
   const SNELHEID = [16, 30, 50];
   const WIND = [0.35, 0.7, 1.15];
 
-  function startSneeuw(donker) {
+  function startSneeuw(donker, factor) {
     const canvas = document.createElement("canvas");
-    canvas.className = "sneeuw";
+    canvas.className = "effect";
     laag.append(canvas);
     const ctx = canvas.getContext("2d");
     const stip = zacht(donker ? "#ffffff" : "#6482aa");
@@ -261,7 +283,7 @@
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const aantal = Math.round(Math.min(220, Math.max(40, (w * h) / 7500)));
+      const aantal = Math.round(factor * Math.min(220, Math.max(40, (w * h) / 7500)));
       vlokken = Array.from({ length: aantal }, () => nieuw(tussen(-20, h)));
     };
     const teken = (nu) => {
@@ -313,24 +335,241 @@
     };
   }
 
-  function ruimOp() {
-    if (stopSneeuw) stopSneeuw();
-    stijl?.remove();
-    laag?.remove();
-    stopSneeuw = stijl = laag = rand = undefined;
+  // ---- Oud en nieuw: gouden slinger met jaartal, en champagne ----
+
+  const GOUD = (id, y1, y2) =>
+    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}">` +
+    `<stop stop-color="#fff3bf"/><stop offset="0.5" stop-color="#f5c542"/><stop offset="1" stop-color="#b7791f"/></linearGradient>`;
+
+  function ster(x, y, r, vulling) {
+    let d = "";
+    for (let i = 0; i < 10; i++) {
+      const s = i % 2 ? r * 0.44 : r;
+      const a = (i / 10) * TAU - TAU / 4;
+      d += `${i ? "L" : "M"}${g(x + Math.cos(a) * s)} ${g(y + Math.sin(a) * s)}`;
+    }
+    return `<path d="${d}Z" fill="${vulling}" stroke="#8a5a12" stroke-width="0.6" stroke-linejoin="round"/>`;
   }
 
-  function pasToe(thema, donker, sneeuw, metRand) {
+  function champagne(x, y, hoek) {
+    return (
+      `<g transform="translate(${x} ${y}) rotate(${hoek})"><path d="M0 0V20M-9 21H9" stroke="#a9b8cf" stroke-width="2" stroke-linecap="round"/>` +
+      `<path d="M-8.6 -27Q-9 -5 0 0Q9 -5 8.6 -27Z" fill="#f5c542" fill-opacity="0.9"/>` +
+      `<path d="M-9 -38Q-11 -5 0 0Q11 -5 9 -38Z" fill="#ffffff" fill-opacity="0.16" stroke="#a9b8cf" stroke-width="1.4"/>` +
+      `<ellipse cy="-27" rx="8.6" ry="2" fill="#fff3bf"/>` +
+      `<g fill="#fffbe6"><circle cx="-2" cy="-9" r="1.1"/><circle cx="3" cy="-15" r="1.3"/><circle cx="-3" cy="-20" r="1"/></g></g>`
+    );
+  }
+
+  function nieuwjaarsRand(breedte) {
+    const rnd = reeks(31);
+    const nu = new Date();
+    const jaar = String(nu.getFullYear() + (nu.getMonth() >= 6 ? 1 : 0));
+    const midden = breedte / 2;
+
+    let slingers = "";
+    for (const [diepte, deel, dikte] of [[13, 210, 2.2], [20, 300, 1.2]]) {
+      const n = Math.max(2, Math.round(breedte / deel));
+      let d = "M0 0";
+      for (let i = 0; i < n; i++) d += `Q${g(((i + 0.5) / n) * breedte)} ${diepte * 2} ${g(((i + 1) / n) * breedte)} 0`;
+      slingers += `<path d="${d}" fill="none" stroke="#f5c542" stroke-width="${dikte}" stroke-opacity="0.85"/>`;
+    }
+
+    let hangers = "";
+    const draad = (x, l) => `<path d="M${g(x)} 0V${g(l)}" stroke="#d9a93a" stroke-width="0.9" stroke-opacity="0.8"/>`;
+    [...jaar].forEach((cijfer, i) => {
+      const x = midden + (i - 1.5) * 27;
+      const l = i % 2 ? 13 : 8;
+      hangers +=
+        draad(x, l + 3) +
+        `<text x="${g(x)}" y="${l + 23}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" style="font-variant-numeric:lining-nums" ` +
+        `fill="url(#sz-g)" stroke="#6b4410" stroke-width="0.8">${cijfer}</text>`;
+    });
+    for (let x = 24; x < breedte - 10; x += 46 + rnd() * 34) {
+      if (Math.abs(x - midden) < 78) continue; // plek voor het jaartal
+      const l = 12 + rnd() * 20;
+      const r = 4.5 + rnd() * 4;
+      hangers += draad(x, l) + (rnd() < 0.7
+        ? ster(x, l + r, r, "url(#sz-g)")
+        : `<circle cx="${g(x)}" cy="${g(l + 4)}" r="4" fill="${rnd() < 0.5 ? "#c4b5fd" : "#e8eef7"}" stroke="#6d5a9c" stroke-width="0.5"/>`);
+    }
+    rand.boven.innerHTML = `<svg width="${breedte}" height="54"><defs>${GOUD("sz-g", 6, 40)}</defs>${slingers}${hangers}</svg>`;
+
+    // Onder: een strook goudglitter en twee proostende glazen.
+    let glitter = "";
+    for (let i = 0; i < breedte / 7; i++) {
+      const hoogte = rnd() * rnd() * 22;
+      glitter += `<circle cx="${g(rnd() * breedte)}" cy="${g(89 - hoogte)}" r="${g(0.7 + rnd() * 1.4)}" fill="${rnd() < 0.75 ? "#f5c542" : "#fff3bf"}" fill-opacity="${g(0.9 - hoogte / 32)}"/>`;
+    }
+    rand.onder.innerHTML =
+      `<svg width="${breedte}" height="90">${glitter}${champagne(breedte - 66, 62, 14)}${champagne(breedte - 34, 62, -14)}` +
+      `<path d="M${breedte - 50} 12V4M${breedte - 60} 15L${breedte - 65} 8M${breedte - 40} 15L${breedte - 35} 8" stroke="#f5c542" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  }
+
+  // ---- Vuurwerk ----
+
+  function startVuurwerk(donker, factor) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "effect";
+    laag.append(canvas);
+    const ctx = canvas.getContext("2d");
+    const palet = donker
+      ? ["#ffd54a", "#ff6b8a", "#5ac8fa", "#b388ff", "#5ee6a8", "#ff9f43", "#fff3c4"]
+      : ["#c98a00", "#d6336c", "#1c7ed6", "#7048e8", "#0ca678", "#e8590c", "#495057"];
+    const gloed = new Map();
+    const kies = (lijst) => lijst[Math.floor(Math.random() * lijst.length)];
+    let w, h, frame;
+    let vorige = 0;
+    let wacht = 0.3;
+    let raketten = [];
+    let vonken = [];
+    let flitsen = [];
+
+    const maat = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      w = innerWidth;
+      h = innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+    };
+    const vuurAf = () => {
+      raketten.push({
+        x: tussen(w * 0.08, w * 0.92),
+        y: h + 8,
+        vx: tussen(-14, 14),
+        vy: -tussen(0.55, 0.75) * h,
+        doel: tussen(h * 0.14, h * 0.5),
+        kleur: kies(palet),
+      });
+    };
+    const knal = (r) => {
+      const soort = kies(["bol", "bol", "dubbel", "ring", "wilg", "ster"]);
+      const kracht = tussen(0.75, 1.25) * Math.min(1, Math.max(0.6, w / 1100));
+      const aantal = { bol: 64, dubbel: 76, ring: 42, wilg: 54, ster: 60 }[soort];
+      const tweede = kies(palet);
+      const kantel = tussen(0.35, 1);
+      for (let i = 0; i < aantal && vonken.length < 700; i++) {
+        let hoek = tussen(0, TAU);
+        let v = Math.sqrt(Math.random()) * 190;
+        let kleur = r.kleur;
+        let plat = 1;
+        if (soort === "ring") {
+          hoek = (i / aantal) * TAU;
+          v = 165;
+          plat = kantel;
+        } else if (soort === "dubbel") {
+          const binnen = i % 5 < 2;
+          v = binnen ? tussen(60, 80) : tussen(155, 180);
+          kleur = binnen ? tweede : r.kleur;
+        } else if (soort === "ster") {
+          hoek = (i / aantal) * TAU;
+          v = 90 + 95 * Math.abs(Math.cos(hoek * 2.5));
+        } else if (soort === "wilg") {
+          v = tussen(50, 150);
+          kleur = palet[0];
+        }
+        const duur = soort === "wilg" ? tussen(1.9, 2.8) : tussen(0.9, 1.6);
+        vonken.push({
+          x: r.x,
+          y: r.y,
+          vx: Math.cos(hoek) * v * kracht,
+          vy: Math.sin(hoek) * v * kracht * plat,
+          zwaarte: soort === "wilg" ? 70 : 42,
+          rem: soort === "wilg" ? 1.1 : 1.5,
+          leven: duur,
+          duur,
+          kleur,
+          dik: tussen(1.3, 2.3),
+          glitter: Math.random() < 0.25,
+        });
+      }
+      flitsen.push({ x: r.x, y: r.y, leven: 0.35, kleur: r.kleur, r: 90 * kracht });
+    };
+    const streep = (x, y, vx, vy, lengte) => {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - vx * lengte, y - vy * lengte);
+      ctx.stroke();
+    };
+    const teken = (nu) => {
+      frame = requestAnimationFrame(teken);
+      if (nu - vorige < 30) return; // ongeveer 30 beelden per seconde
+      const dt = Math.min(0.1, (nu - vorige) / 1000);
+      vorige = nu;
+      wacht -= dt;
+      if (wacht <= 0) {
+        vuurAf();
+        if (Math.random() < 0.25 * factor) vuurAf();
+        wacht = tussen(1.3, 3.4) / factor;
+      }
+      ctx.globalAlpha = 1;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = donker ? "lighter" : "source-over";
+
+      flitsen = flitsen.filter((f) => (f.leven -= dt) > 0);
+      for (const f of flitsen) {
+        if (!gloed.has(f.kleur)) gloed.set(f.kleur, zacht(f.kleur));
+        ctx.globalAlpha = (f.leven / 0.35) * 0.28;
+        ctx.drawImage(gloed.get(f.kleur), f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+      }
+      raketten = raketten.filter((r) => {
+        r.x += r.vx * dt;
+        r.y += r.vy * dt;
+        r.vy *= 1 - 0.45 * dt;
+        if (r.y <= r.doel) {
+          knal(r);
+          return false;
+        }
+        ctx.globalAlpha = 0.8;
+        ctx.strokeStyle = donker ? "#ffe9a8" : "#a86b00";
+        ctx.lineWidth = 2;
+        streep(r.x, r.y, r.vx, r.vy, 0.05);
+        return true;
+      });
+      vonken = vonken.filter((v) => (v.leven -= dt) > 0);
+      for (const v of vonken) {
+        const rem = Math.max(0, 1 - v.rem * dt);
+        v.vx *= rem;
+        v.vy = v.vy * rem + v.zwaarte * dt;
+        v.x += v.vx * dt;
+        v.y += v.vy * dt;
+        const rest = v.leven / v.duur;
+        ctx.globalAlpha = Math.min(1, rest * 1.6) * (v.glitter && rest < 0.6 ? Math.random() : 0.9);
+        ctx.strokeStyle = v.kleur;
+        ctx.lineWidth = v.dik * (0.5 + rest * 0.5);
+        streep(v.x, v.y, v.vx, v.vy, 0.09);
+      }
+    };
+    maat();
+    addEventListener("resize", maat);
+    frame = requestAnimationFrame(teken);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("resize", maat);
+      canvas.remove();
+    };
+  }
+
+  function ruimOp() {
+    if (stopEffect) stopEffect();
+    stijl?.remove();
+    laag?.remove();
+    stopEffect = stijl = laag = rand = undefined;
+  }
+
+  function pasToe(thema, o) {
     ruimOp();
     if (!thema) return;
-    const regels = Object.entries(thema.kleuren)
-      .map(([k, v]) => `${k}: ${v} !important;`)
-      .join("");
+    let regels = "";
+    if (o.kleuren) for (const [k, v] of Object.entries(thema.kleuren)) regels += `${k}: ${v} !important;`;
+    if (o.achtergrond) regels += `--lovelace-background: ${o.donker ? thema.donker : thema.licht} !important;`;
     stijl = document.createElement("style");
     stijl.textContent = `
-      html { ${regels} --lovelace-background: ${donker ? thema.donker : thema.licht} !important; }
+      html { ${regels} }
       #seizoensthemas { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
-      #seizoensthemas .sneeuw { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #seizoensthemas .effect { position: absolute; inset: 0; width: 100%; height: 100%; }
       #seizoensthemas .rand { position: absolute; right: 0; }
       #seizoensthemas .boven { top: calc(var(--header-height, 56px) + env(safe-area-inset-top, 0px) - 1px); }
       #seizoensthemas .onder { bottom: 0; }
@@ -341,29 +580,38 @@
     laag.id = "seizoensthemas";
     laag.setAttribute("aria-hidden", "true");
     document.body.append(laag);
-    if (sneeuw) stopSneeuw = startSneeuw(donker);
-    if (metRand) {
-      rand = { boven: document.createElement("div"), onder: document.createElement("div"), maat: "" };
+    if (o.effect) stopEffect = thema.effect(o.donker, DRUKTE[o.hoeveelheid] || 1);
+    if (o.rand) {
+      rand = { boven: document.createElement("div"), onder: document.createElement("div"), maat: "", teken: thema.rand };
       rand.boven.className = "rand boven";
       rand.onder.className = "rand onder";
-      laag.append(rand.boven, rand.onder);
+      laag.append(rand.boven);
+      if (o.onderrand) laag.append(rand.onder);
     }
   }
 
-  const rustig = matchMedia("(prefers-reduced-motion: reduce)");
+  const DRUKTE = { rustig: 0.5, normaal: 1, druk: 1.9 };
+  const minderBeweging = matchMedia("(prefers-reduced-motion: reduce)");
 
   function controleer() {
     const hass = haEl()?.hass;
     if (!hass?.states) return;
     const s = leesSensor(hass);
     const naam = s && apparaat !== "uit" && THEMAS[s.state] ? s.state : "";
-    const donker = hass.themes?.darkMode !== false;
-    const sneeuw = !!s?.attributes.sneeuw && apparaat !== "geensneeuw" && !rustig.matches;
-    const metRand = !!s?.attributes.rand;
-    const sleutel = naam && [naam, donker, sneeuw, metRand].join("|");
+    const a = s?.attributes || {};
+    const o = {
+      donker: hass.themes?.darkMode !== false,
+      effect: !!a.effect && apparaat !== "rustig" && !minderBeweging.matches,
+      rand: !!a.rand,
+      hoeveelheid: a.hoeveelheid,
+      kleuren: a.kleuren !== false,
+      achtergrond: a.achtergrond !== false,
+      onderrand: a.onderrand !== false,
+    };
+    const sleutel = naam && naam + JSON.stringify(o);
     if (sleutel !== huidig) {
       huidig = sleutel;
-      pasToe(THEMAS[naam], donker, sneeuw, metRand);
+      pasToe(THEMAS[naam], o);
     }
     if (rand) tekenRand();
   }
