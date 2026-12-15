@@ -13,7 +13,9 @@ from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
+    ConfigSubentryFlow,
     OptionsFlow,
+    SubentryFlowResult,
 )
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
@@ -33,18 +35,21 @@ from .const import (
     CONF_ACHTERGROND,
     CONF_ALGEMEEN,
     CONF_AUTOMATISCH,
+    CONF_DATUM,
     CONF_EERDER,
     CONF_HOEVEELHEID,
     CONF_KLEUREN,
     CONF_LATER,
+    CONF_NAAM,
     CONF_ONDERRAND,
     CONF_TOT,
     CONF_VAN,
     DOMAIN,
     HOEVEELHEDEN,
+    SUB_VERJAARDAG,
     THEMAS,
 )
-from .datums import komende_periode, netjes
+from .datums import komende_periode, nette_verjaardag, netjes
 from .model import vul_aan
 
 
@@ -59,6 +64,14 @@ class SeizoensthemasFlow(ConfigFlow, domain=DOMAIN):
         """Geef het instelscherm."""
         return SeizoensthemasOpties()
 
+    @classmethod
+    @callback
+    def async_get_supported_subentry_types(
+        cls, config_entry: ConfigEntry
+    ) -> dict[str, type[ConfigSubentryFlow]]:
+        """Verjaardagen staan als losse regels onder de integratie."""
+        return {SUB_VERJAARDAG: VerjaardagFlow}
+
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -66,6 +79,61 @@ class SeizoensthemasFlow(ConfigFlow, domain=DOMAIN):
         if user_input is None:
             return self.async_show_form(step_id="user")
         return self.async_create_entry(title="Seizoensthemas", data={})
+
+
+class VerjaardagFlow(ConfigSubentryFlow):
+    """Een jarige toevoegen of wijzigen."""
+
+    async def async_step_user(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """Voeg een jarige toe."""
+        fouten: dict[str, str] = {}
+        if user_input is not None and (gegevens := _controleer(user_input, fouten)):
+            return self.async_create_entry(title=_titel(gegevens), data=gegevens)
+        return self._formulier("user", user_input or {}, fouten)
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """Wijzig een jarige."""
+        fouten: dict[str, str] = {}
+        regel = self._get_reconfigure_subentry()
+        if user_input is not None and (gegevens := _controleer(user_input, fouten)):
+            return self.async_update_and_abort(
+                self._get_entry(), regel, title=_titel(gegevens), data=gegevens
+            )
+        return self._formulier("reconfigure", user_input or regel.data, fouten)
+
+    def _formulier(self, stap, nu, fouten) -> SubentryFlowResult:
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_NAAM): TextSelector(),
+                vol.Required(CONF_DATUM): TextSelector(),
+            }
+        )
+        return self.async_show_form(
+            step_id=stap,
+            data_schema=self.add_suggested_values_to_schema(schema, nu),
+            errors=fouten,
+        )
+
+
+def _controleer(
+    invoer: dict[str, Any], fouten: dict[str, str]
+) -> dict[str, str] | None:
+    """Geef nette gegevens terug, of vul fouten."""
+    if not (naam := invoer[CONF_NAAM].strip()):
+        fouten[CONF_NAAM] = "naam_leeg"
+    try:
+        datum = nette_verjaardag(invoer[CONF_DATUM])
+    except ValueError:
+        fouten[CONF_DATUM] = "ongeldige_datum"
+    return None if fouten else {CONF_NAAM: naam, CONF_DATUM: datum}
+
+
+def _titel(gegevens: dict[str, str]) -> str:
+    return f"{gegevens[CONF_NAAM]} ({gegevens[CONF_DATUM]})"
 
 
 class SeizoensthemasOpties(OptionsFlow):

@@ -1,7 +1,7 @@
 """Constanten voor Seizoensthemas."""
 
 DOMAIN = "seizoensthemas"
-VERSION = "0.4.0"  # gelijk houden met manifest.json; ververst ook de browsercache
+VERSION = "0.5.0"  # gelijk houden met manifest.json; ververst ook de browsercache
 
 URL_BASE = "/seizoensthemas_static"
 JS_URL = f"{URL_BASE}/seizoensthemas.js?v={VERSION}"
@@ -13,17 +13,28 @@ GEEN = "Geen"
 THEMAS = {
     "valentijn": "Valentijn",
     "carnaval": "Carnaval",
+    "lente": "Lente",
     "pasen": "Pasen",
+    "koningsdag": "Koningsdag",
+    "zomer": "Zomer",
+    "herfst": "Herfst",
     "halloween": "Halloween",
     "sinterklaas": "Sinterklaas",
+    "winter": "Winter",
     "kerst": "Kerst",
     "oud_en_nieuw": "Oud en nieuw",
 }
-# Feestdagen die met Pasen meeschuiven: eerste en laatste dag, in dagen vanaf
-# eerste paasdag. Carnaval is zondag t/m dinsdag, Pasen beide paasdagen.
-BEREKEND = {"carnaval": (-49, -47), "pasen": (0, 1)}
+# Feestdagen waarvan de datum wordt uitgerekend: eerste en laatste dag, geteld vanaf
+# eerste paasdag of Koningsdag. Carnaval is zondag t/m dinsdag, Pasen beide paasdagen.
+BEREKEND = {"carnaval": (-49, -47), "pasen": (0, 1), "koningsdag": (0, 0)}
 
-OPTIES = [AUTO, GEEN, *THEMAS.values()]
+# Heeft geen periode: gaat aan op de dag dat iemand uit de lijst jarig is.
+VERJAARDAG = "Verjaardag"
+SUB_VERJAARDAG = "verjaardag"
+CONF_NAAM = "naam"
+CONF_DATUM = "datum"
+
+OPTIES = [AUTO, GEEN, VERJAARDAG, *THEMAS.values()]
 
 CONF_ALGEMEEN = "algemeen"
 CONF_AUTOMATISCH = "automatisch"
@@ -48,6 +59,12 @@ STANDAARD = {
     "valentijn": {CONF_AUTOMATISCH: True, CONF_VAN: "14-02", CONF_TOT: "14-02"},
     "carnaval": {CONF_AUTOMATISCH: True, CONF_EERDER: 2, CONF_LATER: 0},
     "pasen": {CONF_AUTOMATISCH: True, CONF_EERDER: 7, CONF_LATER: 0},
+    "koningsdag": {CONF_AUTOMATISCH: True, CONF_EERDER: 0, CONF_LATER: 0},
+    # Seizoenen: twee dagen rond de wisseling.
+    "lente": {CONF_AUTOMATISCH: True, CONF_VAN: "20-03", CONF_TOT: "21-03"},
+    "zomer": {CONF_AUTOMATISCH: True, CONF_VAN: "21-06", CONF_TOT: "22-06"},
+    "herfst": {CONF_AUTOMATISCH: True, CONF_VAN: "22-09", CONF_TOT: "23-09"},
+    "winter": {CONF_AUTOMATISCH: True, CONF_VAN: "21-12", CONF_TOT: "22-12"},
     "halloween": {CONF_AUTOMATISCH: True, CONF_VAN: "24-10", CONF_TOT: "31-10"},
     "sinterklaas": {CONF_AUTOMATISCH: True, CONF_VAN: "15-11", CONF_TOT: "05-12"},
     "kerst": {CONF_AUTOMATISCH: True, CONF_VAN: "06-12", CONF_TOT: "06-01"},

@@ -15,12 +15,18 @@
           "algemeen": "General",
           "valentijn": "Valentine's Day",
           "carnaval": "Carnival",
+          "lente": "Spring",
           "pasen": "Easter",
+          "koningsdag": "King's Day",
+          "zomer": "Summer",
+          "herfst": "Autumn",
           "halloween": "Halloween",
           "sinterklaas": "Saint Nicholas",
+          "winter": "Winter",
           "kerst": "Christmas",
           "oud_en_nieuw": "New Year"
-        }
+        },
+        "description": "Birthdays are not added here, but on the integration page with the Add birthday button."
       },
       "algemeen": {
         "title": "General",
@@ -113,6 +119,67 @@
           "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
           "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
         }
+      },
+      "lente": {
+        "title": "Spring",
+        "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "van": "From",
+          "tot": "Until"
+        },
+        "data_description": {
+          "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
+          "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
+        }
+      },
+      "zomer": {
+        "title": "Summer",
+        "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "van": "From",
+          "tot": "Until"
+        },
+        "data_description": {
+          "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
+          "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
+        }
+      },
+      "herfst": {
+        "title": "Autumn",
+        "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "van": "From",
+          "tot": "Until"
+        },
+        "data_description": {
+          "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
+          "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
+        }
+      },
+      "winter": {
+        "title": "Winter",
+        "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "van": "From",
+          "tot": "Until"
+        },
+        "data_description": {
+          "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
+          "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
+        }
+      },
+      "koningsdag": {
+        "title": "King's Day",
+        "description": "King's Day is 27 April, or 26 April when the 27th is a Sunday. This is calculated every year.\n\nWith the saved settings this theme runs from **{van}** until **{tot}**.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "eerder": "Start this many days earlier",
+          "later": "Continue this many days longer"
+        }
       }
     },
     "error": {
@@ -125,6 +192,46 @@
         "rustig": "Calm",
         "normaal": "Normal",
         "druk": "Busy"
+      }
+    }
+  },
+  "config_subentries": {
+    "verjaardag": {
+      "entry_type": "Birthday",
+      "initiate_flow": {
+        "user": "Add birthday",
+        "reconfigure": "Change birthday"
+      },
+      "step": {
+        "user": {
+          "title": "Add birthday",
+          "description": "On this day the birthday theme appears with this person's name. It takes priority over all other themes.",
+          "data": {
+            "naam": "Name",
+            "datum": "Birthday"
+          },
+          "data_description": {
+            "datum": "Day-month, for example 03-05 for 3 May. Add the year of birth (03-05-2018) to show the age as well."
+          }
+        },
+        "reconfigure": {
+          "title": "Change birthday",
+          "description": "On this day the birthday theme appears with this person's name. It takes priority over all other themes.",
+          "data": {
+            "naam": "Name",
+            "datum": "Birthday"
+          },
+          "data_description": {
+            "datum": "Day-month, for example 03-05 for 3 May. Add the year of birth (03-05-2018) to show the age as well."
+          }
+        }
+      },
+      "error": {
+        "ongeldige_datum": "Enter an existing date, for example 03-05 or 03-05-2018",
+        "naam_leeg": "Enter a name"
+      },
+      "abort": {
+        "reconfigure_successful": "The birthday was changed"
       }
     }
   }

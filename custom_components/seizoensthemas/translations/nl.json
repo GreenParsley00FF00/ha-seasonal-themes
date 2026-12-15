@@ -15,12 +15,18 @@
           "algemeen": "Algemeen",
           "valentijn": "Valentijn",
           "carnaval": "Carnaval",
+          "lente": "Lente",
           "pasen": "Pasen",
+          "koningsdag": "Koningsdag",
+          "zomer": "Zomer",
+          "herfst": "Herfst",
           "halloween": "Halloween",
           "sinterklaas": "Sinterklaas",
+          "winter": "Winter",
           "kerst": "Kerst",
           "oud_en_nieuw": "Oud en nieuw"
-        }
+        },
+        "description": "Verjaardagen voeg je niet hier toe, maar op de pagina van de integratie met de knop Verjaardag toevoegen."
       },
       "algemeen": {
         "title": "Algemeen",
@@ -113,6 +119,67 @@
           "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
           "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
         }
+      },
+      "lente": {
+        "title": "Lente",
+        "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "van": "Van",
+          "tot": "Tot en met"
+        },
+        "data_description": {
+          "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
+          "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
+        }
+      },
+      "zomer": {
+        "title": "Zomer",
+        "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "van": "Van",
+          "tot": "Tot en met"
+        },
+        "data_description": {
+          "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
+          "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
+        }
+      },
+      "herfst": {
+        "title": "Herfst",
+        "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "van": "Van",
+          "tot": "Tot en met"
+        },
+        "data_description": {
+          "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
+          "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
+        }
+      },
+      "winter": {
+        "title": "Winter",
+        "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "van": "Van",
+          "tot": "Tot en met"
+        },
+        "data_description": {
+          "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
+          "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
+        }
+      },
+      "koningsdag": {
+        "title": "Koningsdag",
+        "description": "Koningsdag is 27 april, of 26 april als de 27e een zondag is. Dat wordt elk jaar uitgerekend.\n\nMet de bewaarde instellingen is dit thema er van **{van}** t/m **{tot}**.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "eerder": "Dagen eerder beginnen",
+          "later": "Dagen langer doorgaan"
+        }
       }
     },
     "error": {
@@ -125,6 +192,46 @@
         "rustig": "Rustig",
         "normaal": "Normaal",
         "druk": "Druk"
+      }
+    }
+  },
+  "config_subentries": {
+    "verjaardag": {
+      "entry_type": "Verjaardag",
+      "initiate_flow": {
+        "user": "Verjaardag toevoegen",
+        "reconfigure": "Verjaardag wijzigen"
+      },
+      "step": {
+        "user": {
+          "title": "Verjaardag toevoegen",
+          "description": "Op deze dag verschijnt het verjaardagsthema met de naam van de jarige. Dat gaat voor alle andere themas.",
+          "data": {
+            "naam": "Naam",
+            "datum": "Verjaardag"
+          },
+          "data_description": {
+            "datum": "Dag-maand, bijvoorbeeld 03-05. Met het geboortejaar erbij (03-05-2018) zie je ook de leeftijd."
+          }
+        },
+        "reconfigure": {
+          "title": "Verjaardag wijzigen",
+          "description": "Op deze dag verschijnt het verjaardagsthema met de naam van de jarige. Dat gaat voor alle andere themas.",
+          "data": {
+            "naam": "Naam",
+            "datum": "Verjaardag"
+          },
+          "data_description": {
+            "datum": "Dag-maand, bijvoorbeeld 03-05. Met het geboortejaar erbij (03-05-2018) zie je ook de leeftijd."
+          }
+        }
+      },
+      "error": {
+        "ongeldige_datum": "Vul een bestaande datum in, bijvoorbeeld 03-05 of 03-05-2018",
+        "naam_leeg": "Vul een naam in"
+      },
+      "abort": {
+        "reconfigure_successful": "De verjaardag is gewijzigd"
       }
     }
   }

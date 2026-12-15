@@ -34,6 +34,7 @@ class ActiefThema(SeizoenEntiteit, SensorEntity):
             "seizoensthemas": True,  # herkenningspunt, ook na hernoemen
             "effect": self.seizoen.effect,
             "rand": self.seizoen.rand,
+            "jarigen": self.seizoen.jarigen(dt_util.now().date()),
             **self.seizoen.opties[CONF_ALGEMEEN],
         }
 

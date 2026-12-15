@@ -4,11 +4,17 @@ Seizoensversiering over alle Home Assistant-dashboards, zonder de dashboards aan
 
 | Thema | Standaardperiode | Versiering |
 |---|---|---|
+| Verjaardag | op de dag zelf | ballonnen, taart, spandoek met de naam |
 | Valentijn | 14-02 | zwevende hartjes, liefdesbrief |
 | Carnaval | berekend, vrijdag t/m dinsdag | confetti, vlaggetjes, zotskap |
+| Lente | 20-03 t/m 21-03 | vlinders, bloesemslinger, tulpen |
 | Pasen | berekend, vanaf een week ervoor t/m tweede paasdag | bloesem, eieren, paashaas |
+| Koningsdag | berekend, 27-04 (of 26-04 als dat een zondag is) | oranje confetti, vlaggetjes, tompouce, kroon |
+| Zomer | 21-06 t/m 22-06 | zeepbellen, ijsjes, zon, strand |
+| Herfst | 22-09 t/m 23-09 | vallende bladeren, eikels, egel |
 | Halloween | 24-10 t/m 31-10 | vleermuizen, spinnen, pompoenen |
 | Sinterklaas | 15-11 t/m 05-12 | strooigoed, chocoladeletters, daken |
+| Winter | 21-12 t/m 22-12 | sneeuw, dennenbomen, sneeuwpop |
 | Kerst | 06-12 t/m 06-01 | sneeuw, ijspegels, hulst |
 | Oud en nieuw | 31-12 t/m 01-01 | vuurwerk, jaartal, champagne |
 
@@ -22,7 +28,7 @@ Handmatig kan ook: kopieer `custom_components/seizoensthemas` naar `/config/cust
 
 ## Bedienen
 - **Thema**: Automatisch, Geen of een vast thema.
-- **Bewegende effecten** en **Randversiering**: los aan en uit.
+- **Bewegende effecten** en **Randversiering**: los aan en uit. Zonder bewegende effecten staat ook de randversiering stil.
 - Per apparaat: open Home Assistant eenmalig met `?seizoen=rustig` (geen bewegende effecten), `?seizoen=uit` of `?seizoen=aan` achter de URL.
 
 ## Instellen
@@ -30,7 +36,12 @@ Instellingen > Apparaten & diensten > Seizoensthemas > tandwiel.
 
 - **Algemeen**: hoeveelheid bewegende effecten, kleuren, achtergrond en versiering onderaan.
 - **Per thema**: automatisch aan of uit, en de periode als dag-maand. Bij overlap wint de kortste periode.
-- **Carnaval en Pasen** worden elk jaar uitgerekend; je stelt in hoeveel dagen ze eerder beginnen of langer doorgaan.
+- **Carnaval, Pasen en Koningsdag** worden elk jaar uitgerekend; je stelt in hoeveel dagen ze eerder beginnen of langer doorgaan.
+
+## Verjaardagen
+Klik op de pagina van de integratie op **Verjaardag toevoegen** en vul een naam en een datum in: `dd-mm`, of `dd-mm-jjjj` om ook de leeftijd te tonen. Voeg zoveel mensen toe als je wilt.
+
+Een verjaardag gaat altijd voor, ook boven een vast gekozen thema. Alleen bij **Geen** blijft alles uit. Naam en leeftijd zijn zichtbaar voor iedereen die op je Home Assistant kan inloggen.
 
 ## Verwijderen
 Verwijder de integratie, daarna de map, en herstart.

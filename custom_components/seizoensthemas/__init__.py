@@ -25,7 +25,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         hass.data[DOMAIN] = True
 
-    entry.runtime_data = Seizoen(entry.options)
+    entry.runtime_data = Seizoen(entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     add_extra_js_url(hass, JS_URL)
     entry.async_on_unload(entry.add_update_listener(_opties_gewijzigd))
@@ -34,7 +34,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def _opties_gewijzigd(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Instellingen gelden meteen, zonder herladen."""
-    entry.runtime_data.zet_opties(entry.options)
+    entry.runtime_data.ververs(entry)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

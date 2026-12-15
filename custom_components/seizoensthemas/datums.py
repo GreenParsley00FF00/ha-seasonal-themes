@@ -1,8 +1,9 @@
-"""Rekenen met periodes: vaste datums (dag-maand) en feestdagen rond Pasen."""
+"""Rekenen met periodes: vaste datums, berekende feestdagen en verjaardagen."""
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from calendar import isleap
+from collections.abc import Iterable, Mapping
 from datetime import date, timedelta
 import re
 from typing import Any
@@ -10,8 +11,10 @@ from typing import Any
 from .const import (
     BEREKEND,
     CONF_AUTOMATISCH,
+    CONF_DATUM,
     CONF_EERDER,
     CONF_LATER,
+    CONF_NAAM,
     CONF_TOT,
     CONF_VAN,
     GEEN,
@@ -19,6 +22,7 @@ from .const import (
 )
 
 _DATUM = re.compile(r"^\s*(\d{1,2})\s*[-/. ]\s*(\d{1,2})\s*$")
+_VERJAARDAG = re.compile(r"^\s*(\d{1,2})\s*[-/. ]\s*(\d{1,2})(?:\s*[-/. ]\s*(\d{4}))?\s*$")
 _SCHRIKKELJAAR = 2024  # zodat 29-02 ook geldig is
 
 
@@ -55,15 +59,50 @@ def eerste_paasdag(jaar: int) -> date:
     return date(jaar, maand, (h - m + r + maand + 19) % 32)
 
 
+def koningsdag(jaar: int) -> date:
+    """27 april, of de dag ervoor als dat een zondag is."""
+    dag = date(jaar, 4, 27)
+    return dag - timedelta(days=1) if dag.weekday() == 6 else dag
+
+
+def lees_verjaardag(tekst: str) -> tuple[int, int, int | None]:
+    """Maak van "3-5" of "3-5-2018" (maand, dag, jaar); ValueError als het niet klopt."""
+    if not (gevonden := _VERJAARDAG.match(tekst)):
+        raise ValueError(tekst)
+    dag, maand = int(gevonden[1]), int(gevonden[2])
+    jaar = int(gevonden[3]) if gevonden[3] else None
+    date(jaar or _SCHRIKKELJAAR, maand, dag)
+    return maand, dag, jaar
+
+
+def nette_verjaardag(tekst: str) -> str:
+    """Schrijf een verjaardag als dd-mm of dd-mm-jjjj."""
+    maand, dag, jaar = lees_verjaardag(tekst)
+    return f"{dag:02d}-{maand:02d}" + (f"-{jaar}" if jaar else "")
+
+
+def jarigen(dag: date, mensen: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Wie is er jarig? Met leeftijd als het geboortejaar bekend is."""
+    gevonden = []
+    for mens in mensen:
+        maand, dagnr, jaar = lees_verjaardag(mens[CONF_DATUM])
+        if (maand, dagnr) == (2, 29) and not isleap(dag.year):
+            dagnr = 28
+        if (dag.month, dag.day) == (maand, dagnr):
+            leeftijd = dag.year - jaar if jaar and dag.year > jaar else None
+            gevonden.append({"naam": mens[CONF_NAAM], "leeftijd": leeftijd})
+    return gevonden
+
+
 def berekende_periode(
     thema: str, jaar: int, instelling: Mapping[str, Any]
 ) -> tuple[date, date]:
-    """Eerste en laatste dag van een feest dat met Pasen meeschuift."""
-    pasen = eerste_paasdag(jaar)
+    """Eerste en laatste dag van een feest waarvan de datum wordt uitgerekend."""
+    anker = koningsdag(jaar) if thema == "koningsdag" else eerste_paasdag(jaar)
     begin, eind = BEREKEND[thema]
     return (
-        pasen + timedelta(days=begin - int(instelling[CONF_EERDER])),
-        pasen + timedelta(days=eind + int(instelling[CONF_LATER])),
+        anker + timedelta(days=begin - int(instelling[CONF_EERDER])),
+        anker + timedelta(days=eind + int(instelling[CONF_LATER])),
     )
 
 

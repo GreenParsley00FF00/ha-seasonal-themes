@@ -11,8 +11,8 @@ from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity import Entity
 
-from .const import AUTO, DOMAIN, STANDAARD
-from .datums import thema_voor
+from .const import AUTO, DOMAIN, GEEN, STANDAARD, SUB_VERJAARDAG, VERJAARDAG
+from .datums import jarigen, thema_voor
 
 
 def vul_aan(opties: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
@@ -23,15 +23,32 @@ def vul_aan(opties: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
 class Seizoen:
     """Houdt de keuzes bij en meldt wijzigingen."""
 
-    def __init__(self, opties: Mapping[str, Any]) -> None:
+    def __init__(self, entry: ConfigEntry) -> None:
         self.keuze = AUTO
         self.effect = True
         self.rand = True
         self._luisteraars: list[Callable[[], None]] = []
-        self.opties = vul_aan(opties)
+        self._lees(entry)
+
+    def _lees(self, entry: ConfigEntry) -> None:
+        self.opties = vul_aan(entry.options)
+        self._mensen = [
+            dict(sub.data)
+            for sub in entry.subentries.values()
+            if sub.subentry_type == SUB_VERJAARDAG
+        ]
+
+    def jarigen(self, dag: date) -> list[dict[str, Any]]:
+        """Wie is er op deze dag jarig?"""
+        return jarigen(dag, self._mensen)
 
     def actief(self, dag: date) -> str:
         """Geef het thema dat nu getoond moet worden."""
+        if self.keuze == GEEN:
+            return GEEN
+        # Een verjaardag gaat altijd voor, ook als er een vast thema gekozen is.
+        if self.jarigen(dag):
+            return VERJAARDAG
         return thema_voor(dag, self.opties) if self.keuze == AUTO else self.keuze
 
     @callback
@@ -47,9 +64,9 @@ class Seizoen:
         self._meld()
 
     @callback
-    def zet_opties(self, opties: Mapping[str, Any]) -> None:
+    def ververs(self, entry: ConfigEntry) -> None:
         """Neem gewijzigde instellingen over."""
-        self.opties = vul_aan(opties)
+        self._lees(entry)
         self._meld()
 
     @callback
