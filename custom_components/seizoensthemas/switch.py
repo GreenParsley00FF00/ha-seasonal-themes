@@ -15,8 +15,11 @@ async def async_setup_entry(hass, entry, async_add_entities) -> None:
     """Maak de schakelaars."""
     async_add_entities(
         [
-            EffectSchakelaar(entry, "sneeuw", "Sneeuw", "mdi:snowflake"),
-            EffectSchakelaar(entry, "lampjes", "Lampjes", "mdi:string-lights"),
+            EffectSchakelaar(entry, "sneeuw", "sneeuw", "Sneeuw", "mdi:snowflake"),
+            # Sleutel "lampjes" komt uit 0.1.0: zo blijft de bestaande entiteit behouden.
+            EffectSchakelaar(
+                entry, "lampjes", "rand", "Sneeuwrand en hulst", "mdi:fruit-cherries"
+            ),
         ]
     )
 
@@ -24,8 +27,8 @@ async def async_setup_entry(hass, entry, async_add_entities) -> None:
 class EffectSchakelaar(SeizoenEntiteit, SwitchEntity, RestoreEntity):
     """Zet een effect aan of uit."""
 
-    def __init__(self, entry, veld: str, naam: str, icoon: str) -> None:
-        super().__init__(entry, veld, naam, icoon)
+    def __init__(self, entry, sleutel: str, veld: str, naam: str, icoon: str) -> None:
+        super().__init__(entry, sleutel, naam, icoon)
         self._veld = veld
 
     @property

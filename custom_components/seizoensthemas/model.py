@@ -32,7 +32,7 @@ class Seizoen:
     def __init__(self) -> None:
         self.keuze = AUTO
         self.sneeuw = True
-        self.lampjes = True
+        self.rand = True
         self._luisteraars: list[Callable[[], None]] = []
 
     def actief(self, dag: date) -> str:

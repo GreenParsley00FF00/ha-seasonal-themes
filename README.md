@@ -10,7 +10,7 @@ Kerstversiering over alle Home Assistant-dashboards, zonder de dashboards aan te
 
 ## Bedienen
 - **Thema**: Automatisch (Kerst van 6 december t/m 6 januari), Geen of Kerst.
-- **Sneeuw** en **Lampjes**: los aan en uit.
+- **Sneeuw** en **Sneeuwrand en hulst**: los aan en uit.
 - Per apparaat: open Home Assistant eenmalig met `?kerst=geensneeuw`, `?kerst=uit` of `?kerst=aan` achter de URL.
 
 ## Verwijderen

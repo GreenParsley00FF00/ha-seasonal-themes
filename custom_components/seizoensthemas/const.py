@@ -1,7 +1,7 @@
 """Constanten voor Seizoensthemas."""
 
 DOMAIN = "seizoensthemas"
-VERSION = "0.1.0"  # gelijk houden met manifest.json; ververst ook de browsercache
+VERSION = "0.2.0"  # gelijk houden met manifest.json; ververst ook de browsercache
 
 URL_BASE = "/seizoensthemas_static"
 JS_URL = f"{URL_BASE}/seizoensthemas.js?v={VERSION}"

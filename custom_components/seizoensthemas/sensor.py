@@ -32,7 +32,7 @@ class ActiefThema(SeizoenEntiteit, SensorEntity):
         return {
             "seizoensthemas": True,  # herkenningspunt, ook na hernoemen
             "sneeuw": self.seizoen.sneeuw,
-            "lampjes": self.seizoen.lampjes,
+            "rand": self.seizoen.rand,
         }
 
     async def async_added_to_hass(self) -> None:
