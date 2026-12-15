@@ -1,0 +1,13 @@
+{
+  "domain": "seizoensthemas",
+  "name": "Seizoensthemas",
+  "codeowners": ["@crryp"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/crryp/ha-seasonal-themes",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/crryp/ha-seasonal-themes/issues",
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
