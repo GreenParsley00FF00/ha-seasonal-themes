@@ -18,18 +18,25 @@ from homeassistant.config_entries import (
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
     TextSelector,
 )
+from homeassistant.util import dt as dt_util
 
 from .const import (
+    BEREKEND,
     CONF_ACHTERGROND,
     CONF_ALGEMEEN,
     CONF_AUTOMATISCH,
+    CONF_EERDER,
     CONF_HOEVEELHEID,
     CONF_KLEUREN,
+    CONF_LATER,
     CONF_ONDERRAND,
     CONF_TOT,
     CONF_VAN,
@@ -37,7 +44,7 @@ from .const import (
     HOEVEELHEDEN,
     THEMAS,
 )
-from .datums import netjes
+from .datums import komende_periode, netjes
 from .model import vul_aan
 
 
@@ -96,22 +103,10 @@ class SeizoensthemasOpties(OptionsFlow):
             step_id=CONF_ALGEMEEN, data_schema=vol.Schema(schema)
         )
 
-    async def async_step_kerst(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
-        """Periode van Kerst."""
-        return self._periode("kerst", user_input)
-
-    async def async_step_oud_en_nieuw(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
-        """Periode van Oud en nieuw."""
-        return self._periode("oud_en_nieuw", user_input)
-
     def _periode(
         self, thema: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
-        """Formulier voor de periode van een thema."""
+        """Formulier voor een thema met vaste datums."""
         fouten: dict[str, str] = {}
         if user_input is not None:
             waarden = dict(user_input)
@@ -137,8 +132,55 @@ class SeizoensthemasOpties(OptionsFlow):
             errors=fouten,
         )
 
+    def _verschuivend(
+        self, thema: str, user_input: dict[str, Any] | None
+    ) -> ConfigFlowResult:
+        """Formulier voor een feest waarvan de datum wordt uitgerekend."""
+        if user_input is not None:
+            for veld in (CONF_EERDER, CONF_LATER):
+                user_input[veld] = int(user_input[veld])
+            return self._bewaar(thema, user_input)
+        nu = vul_aan(self.config_entry.options)[thema]
+        van, tot = komende_periode(thema, dt_util.now().date(), nu)
+        dagen = NumberSelector(
+            NumberSelectorConfig(min=0, max=30, step=1, mode=NumberSelectorMode.BOX)
+        )
+        return self.async_show_form(
+            step_id=thema,
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_AUTOMATISCH, default=nu[CONF_AUTOMATISCH]
+                    ): BooleanSelector(),
+                    vol.Required(CONF_EERDER, default=nu[CONF_EERDER]): dagen,
+                    vol.Required(CONF_LATER, default=nu[CONF_LATER]): dagen,
+                }
+            ),
+            description_placeholders={
+                "van": van.strftime("%d-%m-%Y"),
+                "tot": tot.strftime("%d-%m-%Y"),
+            },
+        )
+
     def _bewaar(self, deel: str, waarden: dict[str, Any]) -> ConfigFlowResult:
         """Bewaar een onderdeel en laat de rest staan."""
         return self.async_create_entry(
             data={**self.config_entry.options, deel: waarden}
         )
+
+
+def _maak_stap(thema: str):
+    """Maak de stap voor een thema; Home Assistant zoekt async_step_<thema>."""
+
+    async def stap(
+        self: SeizoensthemasOpties, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        if thema in BEREKEND:
+            return self._verschuivend(thema, user_input)
+        return self._periode(thema, user_input)
+
+    return stap
+
+
+for _thema in THEMAS:
+    setattr(SeizoensthemasOpties, f"async_step_{_thema}", _maak_stap(_thema))

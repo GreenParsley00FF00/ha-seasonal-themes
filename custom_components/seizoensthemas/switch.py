@@ -16,8 +16,8 @@ async def async_setup_entry(hass, entry, async_add_entities) -> None:
     # De sleutels komen uit 0.1.0: zo blijven de bestaande entiteiten behouden.
     async_add_entities(
         [
-            EffectSchakelaar(entry, "sneeuw", "effect", "Sneeuw en vuurwerk", "mdi:creation"),
-            EffectSchakelaar(entry, "lampjes", "rand", "Randversiering", "mdi:fruit-cherries"),
+            EffectSchakelaar(entry, "sneeuw", "effect", "Bewegende effecten", "mdi:creation"),
+            EffectSchakelaar(entry, "lampjes", "rand", "Randversiering", "mdi:party-popper"),
         ]
     )
 

@@ -13,14 +13,19 @@
         "title": "Seizoensthemas",
         "menu_options": {
           "algemeen": "Algemeen",
-          "kerst": "Kerst: periode",
-          "oud_en_nieuw": "Oud en nieuw: periode"
+          "valentijn": "Valentijn",
+          "carnaval": "Carnaval",
+          "pasen": "Pasen",
+          "halloween": "Halloween",
+          "sinterklaas": "Sinterklaas",
+          "kerst": "Kerst",
+          "oud_en_nieuw": "Oud en nieuw"
         }
       },
       "algemeen": {
         "title": "Algemeen",
         "data": {
-          "hoeveelheid": "Hoeveelheid sneeuw en vuurwerk",
+          "hoeveelheid": "Hoeveelheid bewegende effecten",
           "kleuren": "Kleuren van het thema gebruiken",
           "achtergrond": "Achtergrond van het thema gebruiken",
           "onderrand": "Ook versiering onderaan het scherm"
@@ -41,6 +46,63 @@
       },
       "oud_en_nieuw": {
         "title": "Oud en nieuw",
+        "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "van": "Van",
+          "tot": "Tot en met"
+        },
+        "data_description": {
+          "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
+          "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
+        }
+      },
+      "valentijn": {
+        "title": "Valentijn",
+        "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "van": "Van",
+          "tot": "Tot en met"
+        },
+        "data_description": {
+          "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
+          "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
+        }
+      },
+      "carnaval": {
+        "title": "Carnaval",
+        "description": "Carnaval schuift mee met Pasen en wordt elk jaar uitgerekend: zondag t/m dinsdag.\n\nMet de bewaarde instellingen is dit thema er van **{van}** t/m **{tot}**.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "eerder": "Dagen eerder beginnen",
+          "later": "Dagen langer doorgaan"
+        }
+      },
+      "pasen": {
+        "title": "Pasen",
+        "description": "Pasen wordt elk jaar uitgerekend: eerste en tweede paasdag.\n\nMet de bewaarde instellingen is dit thema er van **{van}** t/m **{tot}**.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "eerder": "Dagen eerder beginnen",
+          "later": "Dagen langer doorgaan"
+        }
+      },
+      "halloween": {
+        "title": "Halloween",
+        "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
+        "data": {
+          "automatisch": "Automatisch aan in deze periode",
+          "van": "Van",
+          "tot": "Tot en met"
+        },
+        "data_description": {
+          "van": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw.",
+          "tot": "Dag-maand, bijvoorbeeld 06-12. Geldt elk jaar opnieuw."
+        }
+      },
+      "sinterklaas": {
+        "title": "Sinterklaas",
         "description": "Wanneer moet dit thema vanzelf aangaan? Begin- en einddag tellen mee. Vallen twee thema's samen, dan wint het thema met de kortste periode.",
         "data": {
           "automatisch": "Automatisch aan in deze periode",

@@ -13,14 +13,19 @@
         "title": "Seizoensthemas",
         "menu_options": {
           "algemeen": "General",
-          "kerst": "Christmas: period",
-          "oud_en_nieuw": "New Year: period"
+          "valentijn": "Valentine's Day",
+          "carnaval": "Carnival",
+          "pasen": "Easter",
+          "halloween": "Halloween",
+          "sinterklaas": "Saint Nicholas",
+          "kerst": "Christmas",
+          "oud_en_nieuw": "New Year"
         }
       },
       "algemeen": {
         "title": "General",
         "data": {
-          "hoeveelheid": "Amount of snow and fireworks",
+          "hoeveelheid": "Amount of moving effects",
           "kleuren": "Use the theme colors",
           "achtergrond": "Use the theme background",
           "onderrand": "Also decorate the bottom of the screen"
@@ -41,6 +46,63 @@
       },
       "oud_en_nieuw": {
         "title": "New Year",
+        "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "van": "From",
+          "tot": "Until"
+        },
+        "data_description": {
+          "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
+          "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
+        }
+      },
+      "valentijn": {
+        "title": "Valentine's Day",
+        "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "van": "From",
+          "tot": "Until"
+        },
+        "data_description": {
+          "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
+          "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
+        }
+      },
+      "carnaval": {
+        "title": "Carnival",
+        "description": "Carnival moves with Easter and is calculated every year: Sunday to Tuesday.\n\nWith the saved settings this theme runs from **{van}** until **{tot}**.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "eerder": "Start this many days earlier",
+          "later": "Continue this many days longer"
+        }
+      },
+      "pasen": {
+        "title": "Easter",
+        "description": "Easter is calculated every year: Easter Sunday and Monday.\n\nWith the saved settings this theme runs from **{van}** until **{tot}**.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "eerder": "Start this many days earlier",
+          "later": "Continue this many days longer"
+        }
+      },
+      "halloween": {
+        "title": "Halloween",
+        "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
+        "data": {
+          "automatisch": "Turn on automatically in this period",
+          "van": "From",
+          "tot": "Until"
+        },
+        "data_description": {
+          "van": "Day-month, for example 06-12 for 6 December. Repeats every year.",
+          "tot": "Day-month, for example 06-12 for 6 December. Repeats every year."
+        }
+      },
+      "sinterklaas": {
+        "title": "Saint Nicholas",
         "description": "When should this theme turn on by itself? Both days are included. If two themes overlap, the one with the shortest period wins.",
         "data": {
           "automatisch": "Turn on automatically in this period",

@@ -1,7 +1,7 @@
 """Constanten voor Seizoensthemas."""
 
 DOMAIN = "seizoensthemas"
-VERSION = "0.3.0"  # gelijk houden met manifest.json; ververst ook de browsercache
+VERSION = "0.4.0"  # gelijk houden met manifest.json; ververst ook de browsercache
 
 URL_BASE = "/seizoensthemas_static"
 JS_URL = f"{URL_BASE}/seizoensthemas.js?v={VERSION}"
@@ -11,15 +11,26 @@ GEEN = "Geen"
 
 # Sleutel in de instellingen -> naam in de keuzelijst (en in de JavaScript-laag).
 THEMAS = {
+    "valentijn": "Valentijn",
+    "carnaval": "Carnaval",
+    "pasen": "Pasen",
+    "halloween": "Halloween",
+    "sinterklaas": "Sinterklaas",
     "kerst": "Kerst",
     "oud_en_nieuw": "Oud en nieuw",
 }
+# Feestdagen die met Pasen meeschuiven: eerste en laatste dag, in dagen vanaf
+# eerste paasdag. Carnaval is zondag t/m dinsdag, Pasen beide paasdagen.
+BEREKEND = {"carnaval": (-49, -47), "pasen": (0, 1)}
+
 OPTIES = [AUTO, GEEN, *THEMAS.values()]
 
 CONF_ALGEMEEN = "algemeen"
 CONF_AUTOMATISCH = "automatisch"
 CONF_VAN = "van"
 CONF_TOT = "tot"
+CONF_EERDER = "eerder"
+CONF_LATER = "later"
 CONF_HOEVEELHEID = "hoeveelheid"
 CONF_KLEUREN = "kleuren"
 CONF_ACHTERGROND = "achtergrond"
@@ -34,6 +45,11 @@ STANDAARD = {
         CONF_ACHTERGROND: True,
         CONF_ONDERRAND: True,
     },
+    "valentijn": {CONF_AUTOMATISCH: True, CONF_VAN: "14-02", CONF_TOT: "14-02"},
+    "carnaval": {CONF_AUTOMATISCH: True, CONF_EERDER: 2, CONF_LATER: 0},
+    "pasen": {CONF_AUTOMATISCH: True, CONF_EERDER: 7, CONF_LATER: 0},
+    "halloween": {CONF_AUTOMATISCH: True, CONF_VAN: "24-10", CONF_TOT: "31-10"},
+    "sinterklaas": {CONF_AUTOMATISCH: True, CONF_VAN: "15-11", CONF_TOT: "05-12"},
     "kerst": {CONF_AUTOMATISCH: True, CONF_VAN: "06-12", CONF_TOT: "06-01"},
     "oud_en_nieuw": {CONF_AUTOMATISCH: True, CONF_VAN: "31-12", CONF_TOT: "01-01"},
 }
