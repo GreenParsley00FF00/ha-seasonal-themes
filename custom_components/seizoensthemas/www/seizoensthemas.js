@@ -232,7 +232,10 @@
   const zijbalkMaat = new ResizeObserver(markeer);
   let gevolgdeZijbalk;
   addEventListener("resize", markeer);
-  addEventListener("click", markeer, { capture: true, passive: true }); // zijbalk open of dicht
+  // Zijbalk open of dicht: met een klik, een veeg of Escape.
+  for (const soort of ["click", "touchend", "keydown"]) {
+    addEventListener(soort, markeer, { capture: true, passive: true });
+  }
 
   const TAU = Math.PI * 2;
   const tussen = (a, b) => a + Math.random() * (b - a);
