@@ -408,7 +408,7 @@
   function startSneeuw(donker, factor) {
     const canvas = document.createElement("canvas");
     canvas.className = "effect";
-    laag.append(canvas);
+    laag.prepend(canvas); // achter de randversiering, ook bij hervatten
     const ctx = canvas.getContext("2d");
     const stip = zacht(donker ? "#ffffff" : "#6482aa");
     const kristallen = [0, 1, 2].map((s) => kristal(donker ? "#f0f9ff" : "#608cbe", s));
@@ -576,7 +576,7 @@
   function startVuurwerk(donker, factor) {
     const canvas = document.createElement("canvas");
     canvas.className = "effect";
-    laag.append(canvas);
+    laag.prepend(canvas); // achter de randversiering, ook bij hervatten
     const ctx = canvas.getContext("2d");
     const palet = donker
       ? ["#ffd54a", "#ff6b8a", "#5ac8fa", "#b388ff", "#5ee6a8", "#ff9f43", "#fff3c4"]
@@ -751,7 +751,7 @@
   function startDeeltjes(factor, o) {
     const canvas = document.createElement("canvas");
     canvas.className = "effect";
-    laag.append(canvas);
+    laag.prepend(canvas); // achter de randversiering, ook bij hervatten
     const ctx = canvas.getContext("2d");
     let w, h, lijst, frame;
     let vorige = 0;
