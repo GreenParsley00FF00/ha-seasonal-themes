@@ -216,12 +216,23 @@
     return s;
   }
 
+  const zijbalk = () =>
+    haEl()?.shadowRoot?.querySelector("home-assistant-main")?.shadowRoot?.querySelector("ha-sidebar");
+
   function zijbalkBreedte() {
-    const r = haEl()?.shadowRoot
-      ?.querySelector("home-assistant-main")?.shadowRoot
-      ?.querySelector("ha-sidebar")?.getBoundingClientRect();
+    const r = zijbalk()?.getBoundingClientRect();
     return r && r.left >= 0 && r.right < innerWidth / 2 ? Math.round(r.right) : 0;
   }
+
+  // De rand alleen opnieuw meten als er iets veranderd kan zijn, in plaats van elke seconde
+  // een layoutberekening af te dwingen. Een getal: zoveel controles achter elkaar meten, zodat
+  // ook het eind van een in- of uitschuivende zijbalk wordt meegenomen.
+  let meten = 2;
+  const markeer = () => { meten = 2; };
+  const zijbalkMaat = new ResizeObserver(markeer);
+  let gevolgdeZijbalk;
+  addEventListener("resize", markeer);
+  addEventListener("click", markeer, { capture: true, passive: true }); // zijbalk open of dicht
 
   const TAU = Math.PI * 2;
   const tussen = (a, b) => a + Math.random() * (b - a);
@@ -289,10 +300,20 @@
     `<stop stop-color="#ffffff"/><stop offset="0.55" stop-color="#f1f7fd"/><stop offset="1" stop-color="#c3dbf0"/></linearGradient>`;
 
   function tekenRand() {
+    const el = zijbalk();
+    if (el !== gevolgdeZijbalk) {
+      if (gevolgdeZijbalk) zijbalkMaat.unobserve(gevolgdeZijbalk);
+      if (el) zijbalkMaat.observe(el);
+      gevolgdeZijbalk = el;
+      markeer();
+    }
+    if (!meten && rand.maat) return;
+    if (meten) meten--;
     const x0 = zijbalkBreedte();
     const breedte = innerWidth - x0;
     const maat = `${x0}/${breedte}`;
-    if (rand.maat === maat || breedte < 1) return;
+    if (breedte < 1) return markeer();
+    if (rand.maat === maat) return;
     rand.maat = maat;
     rand.boven.style.left = rand.onder.style.left = `${x0}px`;
     rand.teken(breedte);
