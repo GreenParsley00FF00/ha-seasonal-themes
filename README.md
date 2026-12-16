@@ -29,6 +29,7 @@ Handmatig kan ook: kopieer `custom_components/seizoensthemas` naar `/config/cust
 ## Bedienen
 - **Thema**: Automatisch, Geen of een vast thema.
 - **Bewegende effecten** en **Randversiering**: los aan en uit. Zonder bewegende effecten staat ook de randversiering stil.
+- Na 5 minuten zonder aanraking, muis of toetsenbord staat de beweging stil; de versiering blijft staan. Bij de eerste beweging gaat alles weer door. Handig voor een wandtablet die de hele dag aanstaat.
 - Per apparaat: open Home Assistant eenmalig met `?seizoen=rustig` (geen bewegende effecten), `?seizoen=uit` of `?seizoen=aan` achter de URL.
 
 ## Instellen
