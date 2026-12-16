@@ -35,7 +35,11 @@
           "kleuren": "Use the theme colors",
           "achtergrond": "Use the theme background",
           "onderrand": "Also decorate the bottom of the screen",
-          "ruimte": "Move the dashboard down a little, so the decoration does not cover the badges"
+          "ruimte": "Move the dashboard down a little, so the decoration does not cover the badges",
+          "rust_na": "Pause the movement after this many minutes without interaction"
+        },
+        "data_description": {
+          "rust_na": "Useful for a wall tablet that is on all day. The decoration stays; touch, mouse or keyboard brings the movement back. 0 means never pause."
         }
       },
       "kerst": {

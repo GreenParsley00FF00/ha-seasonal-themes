@@ -47,6 +47,7 @@ CONF_KLEUREN = "kleuren"
 CONF_ACHTERGROND = "achtergrond"
 CONF_ONDERRAND = "onderrand"
 CONF_RUIMTE = "ruimte"
+CONF_RUST_NA = "rust_na"  # minuten zonder aanraking tot de beweging stilstaat; 0 = nooit
 HOEVEELHEDEN = ["rustig", "normaal", "druk"]
 
 # Datums zijn dag-maand, elk jaar opnieuw, begin en eind inbegrepen.
@@ -57,6 +58,7 @@ STANDAARD = {
         CONF_ACHTERGROND: True,
         CONF_ONDERRAND: True,
         CONF_RUIMTE: True,
+        CONF_RUST_NA: 5,
     },
     "valentijn": {CONF_AUTOMATISCH: True, CONF_VAN: "14-02", CONF_TOT: "14-02"},
     "carnaval": {CONF_AUTOMATISCH: True, CONF_EERDER: 2, CONF_LATER: 0},

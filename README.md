@@ -29,13 +29,13 @@ Handmatig kan ook: kopieer `custom_components/seizoensthemas` naar `/config/cust
 ## Bedienen
 - **Thema**: Automatisch, Geen of een vast thema.
 - **Bewegende effecten** en **Randversiering**: los aan en uit. Zonder bewegende effecten staat ook de randversiering stil.
-- Na 5 minuten zonder aanraking, muis of toetsenbord staat de beweging stil; de versiering blijft staan. Bij de eerste beweging gaat alles weer door. Handig voor een wandtablet die de hele dag aanstaat.
+- Na 5 minuten zonder aanraking, muis of toetsenbord staat de beweging stil; de versiering blijft staan. Bij de eerste beweging gaat alles weer door. Handig voor een wandtablet die de hele dag aanstaat. Het aantal minuten stel je in onder Algemeen; 0 is nooit stilzetten.
 - Per apparaat: open Home Assistant eenmalig met `?seizoen=rustig` (geen bewegende effecten), `?seizoen=uit` of `?seizoen=aan` achter de URL.
 
 ## Instellen
 Instellingen > Apparaten & diensten > Seizoensthemas > tandwiel.
 
-- **Algemeen**: hoeveelheid bewegende effecten, kleuren, achtergrond, versiering onderaan, en of het dashboard iets omlaag schuift zodat de versiering niet over de badges hangt.
+- **Algemeen**: hoeveelheid bewegende effecten, kleuren, achtergrond, versiering onderaan, of het dashboard iets omlaag schuift zodat de versiering niet over de badges hangt, en na hoeveel minuten zonder aanraking de beweging stilstaat.
 - **Per thema**: automatisch aan of uit, en de periode als dag-maand. Bij overlap wint de kortste periode.
 - **Carnaval, Pasen en Koningsdag** worden elk jaar uitgerekend; je stelt in hoeveel dagen ze eerder beginnen of langer doorgaan.
 

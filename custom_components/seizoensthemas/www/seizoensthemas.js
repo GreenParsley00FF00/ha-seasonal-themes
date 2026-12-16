@@ -1278,7 +1278,7 @@
   // Een wandtablet toont het dashboard de hele dag. Zonder aanraking of muis staat de beweging
   // na een tijdje stil; de versiering blijft staan. Bij de eerste beweging gaat alles weer door.
 
-  const RUST_NA = 5 * 60 * 1000;
+  let rustNa = 5 * 60 * 1000; // uit de instelling rust_na (minuten); 0 = nooit
   let actief; // { thema, o } van wat er nu op het scherm staat
   let inRust = false;
   let laatsteActie = Date.now();
@@ -1305,7 +1305,7 @@
     addEventListener(soort, actie, { capture: true, passive: true });
   }
   setInterval(() => {
-    if (inRust || Date.now() - laatsteActie < RUST_NA) return;
+    if (inRust || !rustNa || Date.now() - laatsteActie < rustNa) return;
     inRust = true;
     stopBeweging();
   }, 5000);
@@ -1378,6 +1378,9 @@
     const s = leesSensor(hass);
     const naam = s && apparaat !== "uit" && THEMAS[s.state] ? s.state : "";
     const a = s?.attributes || {};
+    const minuten = Number(a.rust_na);
+    rustNa = Number.isFinite(minuten) && minuten >= 0 ? minuten * 60 * 1000 : 5 * 60 * 1000;
+    if (!rustNa && inRust) actie(); // instelling op nooit gezet terwijl het scherm stilstond
     const o = {
       donker: hass.themes?.darkMode !== false,
       effect: !!a.effect && apparaat !== "rustig" && !minderBeweging.matches,

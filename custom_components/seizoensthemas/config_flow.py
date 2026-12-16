@@ -43,6 +43,7 @@ from .const import (
     CONF_NAAM,
     CONF_ONDERRAND,
     CONF_RUIMTE,
+    CONF_RUST_NA,
     CONF_TOT,
     CONF_VAN,
     DOMAIN,
@@ -153,6 +154,7 @@ class SeizoensthemasOpties(OptionsFlow):
     ) -> ConfigFlowResult:
         """Instellingen die voor alle themas gelden."""
         if user_input is not None:
+            user_input[CONF_RUST_NA] = int(user_input[CONF_RUST_NA])
             return self._bewaar(CONF_ALGEMEEN, user_input)
         nu = vul_aan(self.config_entry.options)[CONF_ALGEMEEN]
         schema = {
@@ -168,6 +170,11 @@ class SeizoensthemasOpties(OptionsFlow):
         }
         for veld in (CONF_KLEUREN, CONF_ACHTERGROND, CONF_ONDERRAND, CONF_RUIMTE):
             schema[vol.Required(veld, default=nu[veld])] = BooleanSelector()
+        schema[vol.Required(CONF_RUST_NA, default=nu[CONF_RUST_NA])] = NumberSelector(
+            NumberSelectorConfig(
+                min=0, max=240, step=1, mode=NumberSelectorMode.BOX, unit_of_measurement="min"
+            )
+        )
         return self.async_show_form(
             step_id=CONF_ALGEMEEN, data_schema=vol.Schema(schema)
         )

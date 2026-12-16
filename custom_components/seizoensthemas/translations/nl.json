@@ -35,7 +35,11 @@
           "kleuren": "Kleuren van het thema gebruiken",
           "achtergrond": "Achtergrond van het thema gebruiken",
           "onderrand": "Ook versiering onderaan het scherm",
-          "ruimte": "Dashboard iets omlaag schuiven, zodat de versiering niet over de badges hangt"
+          "ruimte": "Dashboard iets omlaag schuiven, zodat de versiering niet over de badges hangt",
+          "rust_na": "Beweging stilzetten na zoveel minuten zonder aanraking"
+        },
+        "data_description": {
+          "rust_na": "Handig voor een wandtablet die de hele dag aanstaat. De versiering blijft staan; bij aanraking, muis of toetsenbord beweegt alles weer. 0 is nooit stilzetten."
         }
       },
       "kerst": {
